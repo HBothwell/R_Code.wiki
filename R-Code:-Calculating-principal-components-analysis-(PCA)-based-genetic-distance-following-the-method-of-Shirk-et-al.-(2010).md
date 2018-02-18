@@ -6,6 +6,7 @@ setwd("C:/Path/to/my/data")
 
 ## Load libraries
 library(ecodist)
+
 library(adegenet)
 
 ## Convert microsatellite (MSAT) data to a matrix of allele frequencies
