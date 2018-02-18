@@ -25,6 +25,13 @@ pr <- values(r)       # Extract the values from all cells of r, and assign this 
 
 pr[is.na(pr)] <- 0    # Change all NAs to zeroes.
 
+## Take a random sample of n raster cells, weighted by probability of habitat suitability, population density, etc. (i.e. weighted by the values of the raster).  seq_len(ncell(r)) produces a vector of the integers from 1 to the number of cells of r, where the probability weights of each of those numbers is equal to the values of pr.
+
+n <- 2500        # Define random, probability-weighted sample size.
+
+cells <- sample(x=seq_len(ncell(r)), size=n, prob=pr) 
+
+
                                                        
  
 
