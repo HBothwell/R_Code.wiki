@@ -1,5 +1,4 @@
-#############################################################################################
-##  INPUT DATA FILE PARAMETERS:  The first column should contain individual ID's.          ##  
+INPUT DATA FILE PARAMETERS:  The first column should contain individual ID's.        
 ##  The second column can contain population identifiers (optional). Each subsequent       ##
 ##  column represents a locus (a single locus occupies two consecutive columns for diploid ##
 ##  organisms). Allelic data for a given sample is entered in a single row following the   ##
