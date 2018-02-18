@@ -15,12 +15,18 @@ write.csv(alleles,"alleles.csv")
 
 ## Generate PCA-based pairwise genetic distance matrix
 pca <- princomp(alleles,cor=F)
-pca_1 <- predict(pca)[,1]  	# Eigenvector of the first pc axis
+
+pca_1 <- predict(pca)[,1]  # Eigenvector of the first pc axis
+
 pca_1dist <- distance(pca_1, method="euclidean")
+
 GD <- as.dist(pca_1dist)
+
 GD.mat <- as.matrix(GD)
 
 ## Label and export PCA-based genetic distance matrix
 data <- read.csv("MSAT_data.csv")
+
 rownames(GD.mat) <- colnames(GD.mat) <- as.character(data[,1])
+
 write.csv(GD.mat,"PCA_GD.csv")
