@@ -10,6 +10,7 @@ library(adegenet)
 
 ## Convert microsatellite (MSAT) data to a matrix of allele frequencies
 alleles <- import2genind("MSAT_data.str",quiet=T)@tab 
+
 write.csv(alleles,"alleles.csv")
 
 ## Generate PCA-based pairwise genetic distance matrix
