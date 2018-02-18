@@ -40,18 +40,18 @@ d <- data.frame(Habitat.Prob=values(r)[cells])
 coords <- xyFromCell(r, cells, spatial=TRUE)
                                                        
 ## Combine coords with data to create SpatialPointsDataFrame object
-## Projection parameters reference:  https://trac.osgeo.org/proj/wiki/GenParms
-## Find appropriate proj4 string:  www.spatialreference.org
-## proj = Projection name (equidistant conic in this example)
-## lat_0 = Latitude of origin
-## lon_0 = Central meridian
-## lat_1 = Standard parallel 1
-## lat_2 = Standard parallel 2
-## x_0 = False easting
-## y_0 = False northing
-## ellps = Spheroid (GRS_1980)
-## no_defs = Don't use the /usr/share/proj/proj_def.dat defaults file (default of UTM Zone 10  
-## NAD83 used if no_defs isn't specified)
+### Projection parameters reference:  https://trac.osgeo.org/proj/wiki/GenParms
+### Find appropriate proj4 string:  www.spatialreference.org
+### proj = Projection name (equidistant conic in this example)
+### lat_0 = Latitude of origin
+### lon_0 = Central meridian
+### lat_1 = Standard parallel 1
+### lat_2 = Standard parallel 2
+### x_0 = False easting
+### y_0 = False northing
+### ellps = Spheroid (GRS_1980)
+### no_defs = Don't use the /usr/share/proj/proj_def.dat defaults file (default of UTM Zone 10  
+### NAD83 used if no_defs isn't specified)
 
 pts <- SpatialPointsDataFrame(coords, d, proj4string=CRS("+proj=eqdc +lat_0=39 +lon_0=-	107.7 +lat_1=33 +lat_2=45 +x_0=0 +y_0=0 +ellps=GRS80 +datum=NAD83 +units=m +no_defs"))
 
